@@ -6,7 +6,7 @@ Play2Learn turns any topic into a short arcade quiz. You type a topic, pick one 
 
 Built at Hack@Brown 2025.
 
-Live demo: https://play2learn-ten.vercel.app/
+Live demo: https://play2learn.aprameyakannan.com/
 
 ## Features
 
@@ -22,7 +22,7 @@ Live demo: https://play2learn-ten.vercel.app/
 - Tailwind CSS
 - axios for API calls
 - Question generation: three AWS API Gateway endpoints that call OpenAI (the Lambda code is not in this repo)
-- Deployed on Vercel
+- Deployed on Cloudflare Workers
 
 ## Getting started
 
