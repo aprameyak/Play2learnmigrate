@@ -1,5 +1,6 @@
 {
   "name": "play2-learn",
   "compatibility_date": "2026-12-27",
-  "assets": { "directory": "./out", "not_found_handling": "404-page" }
+  "main": "worker.js",
+  "assets": { "directory": "./out", "binding": "ASSETS", "not_found_handling": "404-page" }
 }

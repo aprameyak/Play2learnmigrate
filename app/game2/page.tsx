@@ -29,7 +29,7 @@ function GameContent() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axios.post('https://r9s90fv4id.execute-api.us-east-1.amazonaws.com/multiplechoiceopenai', {
+        const response = await axios.post('/api/multiplechoiceopenai', {
           topic: topic
         })
        

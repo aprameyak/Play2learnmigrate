@@ -21,7 +21,7 @@ Live demo: https://play2learn.aprameyakannan.com/
 - Next.js 15 (App Router), React 19, TypeScript
 - Tailwind CSS
 - axios for API calls
-- Question generation: three AWS API Gateway endpoints that call OpenAI (the Lambda code is not in this repo)
+- Question generation: a Cloudflare Worker (`worker.js`) that calls Gemini, sitting in front of the static export
 - Deployed on Cloudflare Workers
 
 ## Getting started
@@ -41,17 +41,17 @@ npm run start
 npm run lint
 ```
 
-No environment variables are needed. The question endpoints are hardcoded in each game page, so the games only load questions while those endpoints are live. There are no automated tests.
+Question generation needs a `GEMINI_API_KEY` set as a Cloudflare Worker secret (`wrangler secret put GEMINI_API_KEY`) — without it, the games load but fail to fetch questions. There are no automated tests.
 
 ## How it works
 
-`app/page.tsx` is the arcade-themed landing page with the topic input and the three game buttons. Each game page reads the topic from the URL and, on load, POSTs it to its own endpoint on `r9s90fv4id.execute-api.us-east-1.amazonaws.com`:
+`app/page.tsx` is the arcade-themed landing page with the topic input and the three game buttons. Each game page reads the topic from the URL and, on load, POSTs it to its own route, served by `worker.js`:
 
-- `app/game1/page.tsx` calls `/truefalseopenai`
-- `app/game2/page.tsx` calls `/multiplechoiceopenai`
-- `app/game3/page.tsx` calls `/rightorwrongopenai`
+- `app/game1/page.tsx` calls `/api/truefalseopenai`
+- `app/game2/page.tsx` calls `/api/multiplechoiceopenai`
+- `app/game3/page.tsx` calls `/api/rightorwrongopenai`
 
-Each endpoint returns a `questions` array with the question text, answer choices, and the correct answer. The rest of the game state (score, animation, lives) is handled client-side with React state. Images for the arcade theme are in `public/`.
+`worker.js` sits in front of the static build: it handles those three routes itself (calling Gemini and shaping the response each game expects), and falls through to the static assets for everything else. Each route returns a `questions` array with the question text, answer choices, and the correct answer. The rest of the game state (score, animation, lives) is handled client-side with React state. Images for the arcade theme are in `public/`.
 
 ## Contributing
 

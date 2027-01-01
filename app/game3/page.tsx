@@ -54,7 +54,7 @@ function GameContent() {
     const fetchData = async () => {
       try {
         setLoading(true)
-        const response = await axios.post("https://r9s90fv4id.execute-api.us-east-1.amazonaws.com/rightorwrongopenai", {
+        const response = await axios.post("/api/rightorwrongopenai", {
           topic: topic,
         })
 

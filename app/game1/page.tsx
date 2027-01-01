@@ -32,7 +32,7 @@ function GameContent() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axios.post<GameData>('https://r9s90fv4id.execute-api.us-east-1.amazonaws.com/truefalseopenai', {
+        const response = await axios.post<GameData>('/api/truefalseopenai', {
           topic: topic
         })
         setGameData(response.data.questions)
